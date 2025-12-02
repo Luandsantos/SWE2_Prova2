@@ -1,0 +1,59 @@
+﻿@model Produto
+@{
+    ViewData["Title"] = "Adicionar Produto";
+    Layout = "~/Views/Shared/_produtoLayout.cshtml";
+}
+
+<h2>Novo Produto <a asp-action="Index" class="btn btn-sm btn-outline-success">Voltar</a></h2>
+
+<form asp-action="AddProduto" method="post">
+
+    <div class="form-group">
+        <label for="Nome">Nome:</label>
+        <input class="form-control" name="Nome" required />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Preco"></label>
+        <input class="form-control" asp-for="Preco" type="number" step="0.01" required />
+        <span asp-validation-for="Preco" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group">
+        <label for="Status">Status:</label>
+        <select class="form-control" name="Status">
+            <option value="true">Ativo</option>
+            <option value="false">Inativo</option>
+        </select>
+    </div>
+
+    <div class="text-center panel-body mt-3">
+        <button type="submit" class="btn btn-sm btn-primary">Cadastrar Produto</button>
+    </div>
+</form>
+
+@if (Model != null)
+{
+    <h2>Produto Cadastrado</h2>
+    <table class="table table-sm table-striped table-bordered m-2">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th>Cadastrado por (ID)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Id</td>
+                <td>@Model.Nome</td>
+                <td>@Model.Preco</td>
+                <td>@(Model.Status ? "Ativo" : "Inativo")</td>
+                <td>@Model.IdUsuarioCadastro</td>
+            </tr>
+        </tbody>
+    </table>
+}

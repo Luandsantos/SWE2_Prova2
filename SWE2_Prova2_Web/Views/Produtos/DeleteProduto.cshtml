@@ -1,0 +1,12 @@
+﻿@model Produto
+@{
+    ViewData["Title"] = "DeleteProduto";
+    Layout = "~/Views/Shared/_produtoLayout.cshtml";
+}
+
+<form asp-action="DeleteProduto" method="post">
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <input type="image" src="/icon/close.png" style="width:24px; height:24px;" title="Inativar Produto" />
+</form>

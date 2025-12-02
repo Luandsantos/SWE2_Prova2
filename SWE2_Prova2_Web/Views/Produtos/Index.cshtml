@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Produto>
+@{
+    ViewData["Title"] = "Todos os Produtos";
+    Layout = "~/Views/Shared/_produtoLayout.cshtml";
+}
+
+<a asp-action="AddProduto" class="btn btn-sm btn-primary">Incluir Produto</a>
+<a asp-action="GetProduto" class="btn btn-sm btn-secondary">Obter Produto</a>
+
+<table class="table table-sm table-striped table-bordered m-2">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Status</th>
+            <th>Usuário Cadastro</th>
+            <th>Usuário Update</th>
+            <th>Atualizar</th>
+            <th>Inativar</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Nome</td>
+                <td>@p.Preco</td>
+                <td>@(p.Status ? "Ativo" : "Inativo")</td>
+                <td>@p.IdUsuarioCadastro</td>
+                <td>@p.IdUsuarioUpdate</td>
+
+                <td>
+                    <a asp-action="UpdateProduto" asp-route-id="@p.Id">
+                        <img src="/icon/edit.png" style="width:24px; height:24px;" title="Editar" />
+                    </a>
+                </td>
+
+                <td>
+                    <form asp-action="DeleteProduto" method="post">
+                        <input type="hidden" name="Id" value="@p.Id" />
+
+                        <input type="hidden" name="IdUsuarioUpdate" value="@ViewBag.UsuarioLogadoId" />
+
+                        <input type="image" src="/icon/delete.png"
+                               style="width:24px; height:24px;" title="Inativar Produto" />
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
